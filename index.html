@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You 💙</title>
+  <style>
+    :root { --blue:#dceeff; --blue-deep:#5b9bd5; --pink:#ffe3ed; --pink-deep:#e879a5; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; font-family: "Trebuchet MS", Arial, sans-serif;
+      background: linear-gradient(135deg, #d9efff, #f4e8ff);
+      color: #34445a; transition: background 1s ease;
+      overflow-x: hidden;
+    }
+    body.romantic { background: linear-gradient(135deg, #ffe1eb, #fff0f5 55%, #f8dff0); }
+    .card {
+      width: min(100%, 620px); position: relative; padding: 38px 30px;
+      border-radius: 28px; background: rgba(255,255,255,.86);
+      box-shadow: 0 18px 55px rgba(73,103,143,.16);
+      text-align: center; border: 1px solid rgba(255,255,255,.9);
+      animation: appear .8s ease both;
+    }
+    @keyframes appear { from { opacity:0; transform:translateY(14px) scale(.98); } to {opacity:1; transform:none;} }
+    .emoji { font-size: 48px; margin-bottom: 10px; }
+    h1 { font-size: clamp(27px, 5vw, 38px); margin: 8px 0 14px; color:#416b91; }
+    .romantic h1, body.romantic h1 { color:#c75f8b; }
+    p { font-size: 16px; line-height: 1.8; margin: 12px 0; }
+    .stats {
+      display:grid; grid-template-columns: repeat(2,1fr); gap:12px; margin:24px 0;
+    }
+    .stat { padding:15px 10px; background:#edf6ff; border-radius:16px; }
+    .stat strong { display:block; font-size:23px; color:#5489b7; margin-bottom:4px; }
+    .stat span { font-size:13px; color:#63778c; }
+    button {
+      border:0; border-radius:999px; padding:14px 25px; margin-top:18px;
+      background:#6c9fce; color:white; font-size:16px; font-weight:700;
+      cursor:pointer; box-shadow:0 7px 18px rgba(83,137,187,.25);
+      transition:transform .2s, filter .2s;
+    }
+    button:hover { transform:translateY(-2px); filter:brightness(1.05); }
+    .hint { font-size:13px; color:#8292a3; margin-top:14px; }
+    .password-wrap { margin:22px auto 0; max-width:280px; }
+    input {
+      width:100%; padding:14px 16px; border:2px solid #d9e8f5;
+      border-radius:14px; font-size:20px; text-align:center; letter-spacing:5px;
+      outline:none; color:#45566a; background:white;
+    }
+    input:focus { border-color:#83b4df; }
+    .error { min-height:24px; color:#d45c79; font-size:14px; margin-top:10px; }
+    .letter { text-align:left; margin-top:22px; }
+    .letter p { margin:0 0 16px; }
+    .signoff { text-align:right; color:#c75f8b; font-weight:700; margin-top:24px; }
+    .tiny { font-size:12px; color:#9a8c96; margin-top:18px; text-align:center; }
+    .music-control { margin: 0 auto 18px; display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; }
+    .music-control button { margin:0; padding:10px 17px; font-size:13px; background:#789dbd; }
+    .music-note { font-size:12px; color:#8292a3; }
+    body.romantic .music-control button { background:#d879a0; }
+    .hidden { display:none; }
+    .heart { position:fixed; bottom:-30px; pointer-events:none; opacity:.6; animation: floatUp 7s linear forwards; }
+    @keyframes floatUp { to { transform:translateY(-110vh) rotate(25deg); opacity:0; } }
+    @media (max-width:480px) { .card{padding:30px 21px;} .stats{gap:9px;} .stat{padding:13px 7px;} }
+  </style>
+</head>
+<body>
+  <main class="card" id="card">
+    <div class="music-control">
+      <button id="musicButton" type="button" onclick="toggleMusic()">▶ Play music</button>
+      <span class="music-note" id="musicLabel">Chill soundtrack</span>
+    </div>
+    <audio id="chillTrack" loop preload="none">
+      <source src="chill-track.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="romanticTrack" loop preload="none">
+      <source src="romantic-track.mp3" type="audio/mpeg">
+    </audio>
+    <section id="funny">
+      <div class="emoji">🛸</div>
+      <h1>One Month of Us!</h1>
+      <p>Congratulations! You have officially survived one whole month with me. 😂</p>
+      <p>Let's review your relationship performance so far...</p>
+      <div class="stats">
+        <div class="stat"><strong>100%</strong><span>Being cute</span></div>
+        <div class="stat"><strong>∞</strong><span>Random conversations</span></div>
+        <div class="stat"><strong>Too many</strong><span>Hahaha moments</span></div>
+        <div class="stat"><strong>Ongoing</strong><span>Missing each other</span></div>
+      </div>
+      <p>Overall rating: <strong>10/10</strong>. Would definitely continue this subscription. No cancellation allowed. 😌</p>
+      <p>But wait... there's something I want you to see.</p>
+      <button onclick="showPassword()">Click here to meet the UFO 👽</button>
+      <div class="hint">Psst... there's a tiny surprise behind this button.</div>
+    </section>
+
+    <section id="password" class="hidden">
+      <div class="emoji">🔐</div>
+      <h1>Before you enter...</h1>
+      <p>Only one special person knows the password.</p>
+      <p><strong>Hint:</strong> Your birthday. Day + month. 😉</p>
+      <div class="password-wrap">
+        <input id="passcode" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Password">
+        <button onclick="checkPassword()">Unlock my message 💌</button>
+        <div class="error" id="error"></div>
+      </div>
+    </section>
+
+    <section id="love" class="hidden">
+      <div class="emoji">💗</div>
+      <h1>Happy One-Month Anniversary</h1>
+      <div class="letter">
+        <p>One month already. It may not sound like a long time, but I'm really happy that we've made it this far together. ❤️</p>
+        <p>I know 2028 still feels like a long way away. Sometimes, thinking about how much time is left makes me wish I could fast-forward everything.</p>
+        <p>But 2028 doesn't mean we have to wait until then to make memories together. We still have visits, little adventures, trips, and plenty of moments to look forward to along the way.</p>
+        <p>I can't wait for the days when we get to explore new places together, try different food, take silly pictures, and probably disagree about where to go next. 😂</p>
+        <p>I know long distance won't always be easy. There will be days when we miss each other more than usual, and days when all we want is a simple hug.</p>
+        <p>But I hope we can make the most of the time we have instead of just waiting for the day the distance finally disappears.</p>
+        <p>When 2028 comes, I look forward to being back in Malaysia and having more chances to spend time with you. Until then, let's keep collecting little memories, one visit and one adventure at a time.</p>
+        <p>I'm happy that it's you I'm getting to know, laugh with, and make these memories with. Here's to our first month, and hopefully many more to come. ❤️</p>
+        <p>One day, I hope our calls can end with a hug instead of a goodbye.</p>
+        <p class="signoff">Happy one month, you. ❤️</p>
+      </div>
+      <div class="tiny">Made with love (and a little bit of UFO technology) 👽</div>
+    </section>
+  </main>
+
+  <script>
+    let musicStarted = false;
+    let currentTrack = 'chill';
+    const chillTrack = document.getElementById('chillTrack');
+    const romanticTrack = document.getElementById('romanticTrack');
+    const musicButton = document.getElementById('musicButton');
+    const musicLabel = document.getElementById('musicLabel');
+
+    async function playTrack(track) {
+      const active = track === 'chill' ? chillTrack : romanticTrack;
+      const other = track === 'chill' ? romanticTrack : chillTrack;
+      other.pause();
+      other.currentTime = 0;
+      active.volume = 0.55;
+      try {
+        await active.play();
+        musicStarted = true;
+        currentTrack = track;
+        musicButton.textContent = '❚❚ Pause music';
+        musicLabel.textContent = track === 'chill' ? 'Chill soundtrack' : 'Romantic piano';
+      } catch (e) {
+        musicLabel.textContent = 'Add the MP3 files beside this HTML to play music';
+      }
+    }
+
+    function toggleMusic() {
+      const active = currentTrack === 'chill' ? chillTrack : romanticTrack;
+      if (!active.paused) {
+        active.pause();
+        musicButton.textContent = '▶ Play music';
+      } else {
+        playTrack(currentTrack);
+      }
+    }
+
+    function switchToRomanticTrack() {
+      if (musicStarted || !chillTrack.paused) {
+        playTrack('romantic');
+      } else {
+        currentTrack = 'romantic';
+        musicLabel.textContent = 'Romantic piano (tap play)';
+        musicButton.textContent = '▶ Play music';
+      }
+    }
+
+    function showPassword() {
+      document.getElementById('funny').classList.add('hidden');
+      document.getElementById('password').classList.remove('hidden');
+      document.getElementById('passcode').focus();
+    }
+    function checkPassword() {
+      const value = document.getElementById('passcode').value.trim();
+      const error = document.getElementById('error');
+      if (value === '1012') {
+        switchToRomanticTrack();
+        document.body.classList.add('romantic');
+        document.getElementById('password').classList.add('hidden');
+        document.getElementById('love').classList.remove('hidden');
+        document.title = 'Happy One Month 💗';
+        setInterval(createHeart, 650);
+      } else {
+        error.textContent = 'Wronggg 😂 Try again, birthday girl!';
+        document.getElementById('passcode').value = '';
+        document.getElementById('passcode').focus();
+      }
+    }
+    document.getElementById('passcode').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') checkPassword();
+    });
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['💗','💕','❤️','💖'][Math.floor(Math.random()*4)];
+      heart.style.left = Math.random()*100 + 'vw';
+      heart.style.fontSize = (14 + Math.random()*18) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+  </script>
+</body>
+</html>
