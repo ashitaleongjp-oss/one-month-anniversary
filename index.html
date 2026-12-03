@@ -6,20 +6,18 @@
   <meta name="theme-color" content="#dceeff">
   <title>A little letter for you 💙</title>
   <style>
-    :root { color-scheme: light; --blue:#4f86b5; --blue-dark:#315f87; --paper:#fafdff; }
+    :root { color-scheme:light; --blue:#4f86b5; --blue-dark:#315f87; --pink:#e879a5; --paper:#fafdff; }
     * { box-sizing:border-box; }
-    body {
-      min-height:100vh; margin:0; padding:24px; display:grid; place-items:center;
-      overflow-x:hidden; font-family:"Trebuchet MS",Arial,sans-serif; color:#38536a;
-      background:radial-gradient(ellipse at top left,#fafdff 0,#e6f3ff 48%,#cfe5fa 100%);
-    }
-    button { font:inherit; }
+    body { min-height:100vh; margin:0; padding:24px; display:grid; place-items:center; overflow-x:hidden; font-family:"Trebuchet MS",Arial,sans-serif; color:#38536a; background:radial-gradient(ellipse at top left,#fafdff 0,#e6f3ff 48%,#cfe5fa 100%); transition:background .8s ease; }
+    body.romantic { background:linear-gradient(135deg,#ffe1eb,#fff0f5 55%,#f8dff0); }
+    button { font:inherit; border:0; border-radius:999px; padding:14px 25px; margin-top:18px; background:#6c9fce; color:#fff; font-weight:700; cursor:pointer; box-shadow:0 7px 18px #5389bb40; transition:transform .2s,filter .2s; }
+    button:hover { transform:translateY(-2px); filter:brightness(1.05); }
+    button:focus-visible { outline:3px solid #315f87; outline-offset:4px; }
     .scene { width:min(100%,680px); min-height:520px; display:grid; place-items:center; position:relative; }
     .intro { text-align:center; transition:opacity .45s ease,transform .45s ease; }
     .intro h1 { color:var(--blue-dark); font-size:clamp(28px,6vw,42px); margin:0 0 12px; }
     .intro p { margin:0 0 25px; color:#70869a; }
-    .envelope-button { border:0; background:transparent; cursor:pointer; padding:14px; color:inherit; }
-    .envelope-button:focus-visible,.open-letter:focus-visible,.music-toggle:focus-visible { outline:3px solid #397fb7; outline-offset:5px; }
+    .envelope-button { border:0; background:transparent; cursor:pointer; padding:14px; color:inherit; box-shadow:none; margin:0; }
     .envelope { width:min(76vw,340px); aspect-ratio:1.42; position:relative; display:block; margin:auto; filter:drop-shadow(0 18px 18px #477aa333); transition:transform .3s ease; }
     .envelope-button:hover .envelope { transform:translateY(-5px) rotate(-1deg); }
     .envelope-back { position:absolute; inset:0; border-radius:15px; background:#a9d0f1; }
@@ -27,94 +25,170 @@
     .envelope-front { position:absolute; inset:0; border-radius:15px; background:linear-gradient(145deg,#c4e0f8,#8fbde5); clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%); }
     .envelope-flap { position:absolute; inset:0; background:#d5eafd; clip-path:polygon(0 0,100% 0,50% 58%); transform-origin:top; transition:transform .65s cubic-bezier(.2,.75,.25,1); z-index:2; }
     .seal { position:absolute; z-index:3; left:50%; top:51%; transform:translate(-50%,-50%); width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:#fff; color:#5791c2; font-size:25px; box-shadow:0 3px 10px #315f8733; transition:opacity .25s ease; }
-    .open-letter { margin-top:22px; border:0; border-radius:999px; padding:14px 27px; background:#5b94c5; color:white; font-weight:700; cursor:pointer; box-shadow:0 8px 20px #477aa333; transition:transform .2s,background .2s; }
-    .open-letter:hover { transform:translateY(-2px); background:#477fad; }
     .hint { color:#8298aa; font-size:13px; margin-top:13px; }
-    .letter { position:absolute; z-index:4; width:min(100%,620px); max-height:min(78vh,780px); overflow:auto; padding:clamp(25px,6vw,48px); border:1px solid #fff; border-radius:22px; background:linear-gradient(145deg,#fff,var(--paper) 55%,#eef7ff); box-shadow:0 24px 70px #315f8733; opacity:0; transform:translateY(45px) scale(.94); pointer-events:none; transition:opacity .55s ease .42s,transform .65s cubic-bezier(.2,.75,.25,1) .42s; }
-    .letter h2 { text-align:center; color:var(--blue-dark); font-family:Georgia,serif; font-size:clamp(25px,5vw,34px); margin:4px 0 25px; }
-    .letter p { font-size:16px; line-height:1.85; margin:0 0 15px; }
-    .letter .signoff { text-align:right; color:var(--blue-dark); font-weight:700; margin-top:25px; }
+    .card { width:min(100%,620px); position:relative; padding:clamp(28px,6vw,40px) clamp(21px,5vw,34px); border-radius:28px; background:rgba(255,255,255,.9); box-shadow:0 18px 55px #49678f29; text-align:center; border:1px solid #ffffffeb; animation:appear .65s ease both; }
+    @keyframes appear { from{opacity:0;transform:translateY(14px) scale(.98)} to{opacity:1;transform:none} }
+    .emoji { font-size:48px; margin-bottom:10px; }
+    h1 { font-size:clamp(27px,5vw,38px); margin:8px 0 14px; color:#416b91; }
+    body.romantic h1 { color:#c75f8b; }
+    p { font-size:16px; line-height:1.8; margin:12px 0; }
+    .stats { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:24px 0; }
+    .stat { padding:15px 10px; background:#edf6ff; border-radius:16px; }
+    .stat strong { display:block; font-size:23px; color:#5489b7; margin-bottom:4px; }
+    .stat span { font-size:13px; color:#63778c; }
+    .letter { text-align:left; margin-top:22px; }
+    .letter p { margin:0 0 16px; }
+    .signoff { text-align:right; color:#c75f8b; font-weight:700; margin-top:24px; }
+    .tiny { font-size:12px; color:#9a8c96; margin-top:18px; text-align:center; }
+    .password-wrap { margin:22px auto 0; max-width:280px; }
+    input { width:100%; padding:14px 16px; border:2px solid #d9e8f5; border-radius:14px; font-size:20px; text-align:center; letter-spacing:5px; outline:none; color:#45566a; background:white; }
+    input:focus { border-color:#83b4df; }
+    .error { min-height:24px; color:#d45c79; font-size:14px; margin-top:10px; }
     .music-row { display:flex; justify-content:center; margin-top:24px; }
-    .music-toggle { border:1px solid #b7d5ef; border-radius:999px; padding:10px 16px; color:var(--blue-dark); background:#edf7ff; cursor:pointer; }
-    .scene.is-open .intro { opacity:0; transform:translateY(-18px) scale(.96); pointer-events:none; }
-    .scene.is-open .envelope-flap { transform:rotateX(180deg); }
-    .scene.is-open .seal { opacity:0; }
-    .scene.is-open .letter { opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
+    .music-toggle { border:1px solid #b7d5ef; border-radius:999px; padding:10px 16px; color:var(--blue-dark); background:#edf7ff; cursor:pointer; box-shadow:none; margin:0; }
     .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-    @media(max-width:520px) { body{padding:16px}.scene{min-height:480px}.letter{max-height:82vh;border-radius:18px}.letter p{font-size:15px} }
-    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
+    .hidden { display:none!important; }
+    .heart { position:fixed; bottom:-30px; pointer-events:none; opacity:.6; animation:floatUp 7s linear forwards; }
+    @keyframes floatUp { to{transform:translateY(-110vh) rotate(25deg);opacity:0} }
+    @media(max-width:520px) { body{padding:16px}.scene{min-height:480px}.stats{gap:9px}.stat{padding:13px 7px}.letter p{font-size:15px} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
   </style>
 </head>
 <body>
   <main class="scene" id="scene">
-    <audio id="chillTrack" loop preload="auto" aria-label="Anniversary background music">
-      <source src="chill-track.mp3" type="audio/mpeg">
-    </audio>
-    <section class="intro" aria-labelledby="introTitle">
+    <audio id="chillTrack" loop preload="auto"><source src="chill-track.mp3" type="audio/mpeg"></audio>
+    <audio id="romanticTrack" loop preload="auto"><source src="romantic-track.mp3" type="audio/mpeg"></audio>
+
+    <section class="intro" id="intro" aria-labelledby="introTitle">
       <h1 id="introTitle">A little something for you 💙</h1>
       <p>One month of us, tucked into a little letter.</p>
       <button class="envelope-button" id="envelopeButton" type="button" aria-label="Open your letter">
-        <span class="envelope" aria-hidden="true">
-          <span class="envelope-back"></span><span class="envelope-paper">For you, with love</span>
-          <span class="envelope-front"></span><span class="envelope-flap"></span><span class="seal">♥</span>
-        </span>
+        <span class="envelope" aria-hidden="true"><span class="envelope-back"></span><span class="envelope-paper">For you, with love</span><span class="envelope-front"></span><span class="envelope-flap"></span><span class="seal">♥</span></span>
       </button>
-      <button class="open-letter" id="openButton" type="button">Click me 💌</button>
+      <button id="openButton" type="button">Click me 💌</button>
       <div class="hint">There's a little surprise inside.</div>
     </section>
-    <article class="letter" id="letter" aria-labelledby="letterTitle" aria-hidden="true" tabindex="-1">
-      <h2 id="letterTitle">Happy One-Month Anniversary 💙</h2>
-      <p>One month already. It may not sound like a long time, but I'm really happy that we've made it this far together. 💙</p>
-      <p>I know 2028 still feels like a long way away. Sometimes, thinking about how much time is left makes me wish I could fast-forward everything.</p>
-      <p>But 2028 doesn't mean we have to wait until then to make memories together. We still have visits, little adventures, trips, and plenty of moments to look forward to along the way.</p>
-      <p>I can't wait for the days when we get to explore new places together, try different food, take silly pictures, and probably disagree about where to go next. 😂</p>
-      <p>I know long distance won't always be easy. There will be days when we miss each other more than usual, and days when all we want is a simple hug.</p>
-      <p>But I hope we can make the most of the time we have instead of just waiting for the day the distance finally disappears.</p>
-      <p>When 2028 comes, I look forward to being back in Malaysia and having more chances to spend time with you. Until then, let's keep collecting little memories, one visit and one adventure at a time.</p>
-      <p>I'm happy that it's you I'm getting to know, laugh with, and make these memories with. Here's to our first month, and hopefully many more to come. 💙</p>
-      <p>One day, I hope our calls can end with a hug instead of a goodbye.</p>
-      <p class="signoff">Happy one month, you. 💙</p>
+
+    <section class="card hidden" id="funny" aria-labelledby="funnyTitle">
+      <div class="emoji">🛸</div>
+      <h1 id="funnyTitle">One Month of Us!</h1>
+      <p>Congratulations! You have officially survived one whole month with me. 😂</p>
+      <p>Let's review your relationship performance so far...</p>
+      <div class="stats"><div class="stat"><strong>100%</strong><span>Being cute</span></div><div class="stat"><strong>∞</strong><span>Random conversations</span></div><div class="stat"><strong>Too many</strong><span>Hahaha moments</span></div><div class="stat"><strong>Ongoing</strong><span>Missing each other</span></div></div>
+      <p>Overall rating: <strong>10/10</strong>. Would definitely continue this subscription. No cancellation allowed. 😌</p>
+      <p>But wait... there's something I want you to see.</p>
+      <button id="continueButton" type="button">Continue 💌</button>
+      <div class="hint">Psst... there's a tiny surprise behind this button.</div>
+    </section>
+
+    <section class="card hidden" id="password" aria-labelledby="passwordTitle">
+      <div class="emoji">🔐</div>
+      <h1 id="passwordTitle">Before you enter...</h1>
+      <p>Only one special person knows the password.</p>
+      <p><strong>Hint:</strong> Your birthday. Day + month. 😉</p>
+      <form class="password-wrap" id="passwordForm">
+        <label class="sr-only" for="passcode">Password</label>
+        <input id="passcode" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" aria-describedby="error">
+        <button type="submit">Unlock my message 💌</button>
+        <div class="error" id="error" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card hidden" id="love" aria-labelledby="loveTitle">
+      <div class="emoji">💗</div>
+      <h1 id="loveTitle">Happy One-Month Anniversary</h1>
+      <div class="letter">
+        <p>One month already. It may not sound like a long time, but I'm really happy that we've made it this far together. ❤️</p>
+        <p>I know 2028 still feels like a long way away. Sometimes, thinking about how much time is left makes me wish I could fast-forward everything.</p>
+        <p>But 2028 doesn't mean we have to wait until then to make memories together. We still have visits, little adventures, trips, and plenty of moments to look forward to along the way.</p>
+        <p>I can't wait for the days when we get to explore new places together, try different food, take silly pictures, and probably disagree about where to go next. 😂</p>
+        <p>I know long distance won't always be easy. There will be days when we miss each other more than usual, and days when all we want is a simple hug.</p>
+        <p>But I hope we can make the most of the time we have instead of just waiting for the day the distance finally disappears.</p>
+        <p>When 2028 comes, I look forward to being back in Malaysia and having more chances to spend time with you. Until then, let's keep collecting little memories, one visit and one adventure at a time.</p>
+        <p>I'm happy that it's you I'm getting to know, laugh with, and make these memories with. Here's to our first month, and hopefully many more to come. ❤️</p>
+        <p>One day, I hope our calls can end with a hug instead of a goodbye.</p>
+        <p class="signoff">Happy one month, you. ❤️</p>
+      </div>
+      <div class="tiny">Made with love (and a little bit of UFO technology) 👽</div>
       <div class="music-row"><button class="music-toggle" id="musicToggle" type="button" aria-pressed="false">♫ Play our song</button></div>
       <span class="sr-only" id="musicStatus" aria-live="polite"></span>
-    </article>
+    </section>
   </main>
   <script>
-    const scene = document.getElementById('scene');
-    const letter = document.getElementById('letter');
-    const music = document.getElementById('chillTrack');
+    const chillTrack = document.getElementById('chillTrack');
+    const romanticTrack = document.getElementById('romanticTrack');
     const musicToggle = document.getElementById('musicToggle');
     const musicStatus = document.getElementById('musicStatus');
+    let heartTimer;
 
-    async function toggleMusic() {
-      if (music.paused) {
-        try {
-          await music.play();
+    function showPage(page) {
+      ['intro', 'funny', 'password', 'love'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== page);
+      });
+    }
+    async function playTrack(track) {
+      const active = track === 'chill' ? chillTrack : romanticTrack;
+      const other = track === 'chill' ? romanticTrack : chillTrack;
+      other.pause();
+      other.currentTime = 0;
+      active.volume = 0.55;
+      try {
+        await active.play();
+        if (track === 'romantic') {
           musicToggle.textContent = '♫ Pause our song';
           musicToggle.setAttribute('aria-pressed', 'true');
           musicStatus.textContent = 'Music playing';
-        } catch (error) {
-          musicStatus.textContent = 'Music could not play. Please check that chill-track.mp3 is available.';
         }
+      } catch (error) {
+        if (track === 'romantic') musicStatus.textContent = 'Music could not play. Check that romantic-track.mp3 is available.';
+      }
+    }
+    function openEnvelope() {
+      showPage('funny');
+      document.title = 'One Month of Us! 💙';
+      playTrack('chill');
+    }
+    document.getElementById('openButton').addEventListener('click', openEnvelope);
+    document.getElementById('envelopeButton').addEventListener('click', openEnvelope);
+    document.getElementById('continueButton').addEventListener('click', () => {
+      showPage('password');
+      document.getElementById('passcode').focus();
+    });
+    document.getElementById('passwordForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const passcode = document.getElementById('passcode');
+      const error = document.getElementById('error');
+      if (passcode.value.trim() === '1012') {
+        showPage('love');
+        document.body.classList.add('romantic');
+        document.title = 'Happy One Month 💗';
+        playTrack('romantic');
+        if (!heartTimer) heartTimer = window.setInterval(createHeart, 650);
       } else {
-        music.pause();
+        error.textContent = 'Wronggg 😂 Try again, birthday girl!';
+        passcode.value = '';
+        passcode.focus();
+      }
+    });
+    musicToggle.addEventListener('click', async () => {
+      if (romanticTrack.paused) {
+        await playTrack('romantic');
+      } else {
+        romanticTrack.pause();
         musicToggle.textContent = '♫ Play our song';
         musicToggle.setAttribute('aria-pressed', 'false');
         musicStatus.textContent = 'Music paused';
       }
+    });
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['💗', '💕', '❤️', '💖'][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (14 + Math.random() * 18) + 'px';
+      document.body.appendChild(heart);
+      window.setTimeout(() => heart.remove(), 7000);
     }
-
-    async function openLetter() {
-      if (scene.classList.contains('is-open')) return;
-      scene.classList.add('is-open');
-      letter.setAttribute('aria-hidden', 'false');
-      document.title = 'A letter for you 💙';
-      await toggleMusic();
-      window.setTimeout(() => letter.focus({ preventScroll: true }), 650);
-    }
-
-    document.getElementById('openButton').addEventListener('click', openLetter);
-    document.getElementById('envelopeButton').addEventListener('click', openLetter);
-    musicToggle.addEventListener('click', toggleMusic);
   </script>
 </body>
 </html>
